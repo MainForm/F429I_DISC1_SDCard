@@ -1,9 +1,12 @@
 #include "fsNode.hpp"
 
+#include "FAT32.hpp"
 
 namespace SD{
-    fsNode::fsNode(std::string fileName, DirectoryTable directoryTable)
-        :_fileName(fileName), 
+    fsNode::fsNode(Fat32& volume, std::string path, std::string fileName,const DirectoryTable& directoryTable)
+        :_volume(volume),
+        _fileName(fileName), 
+        _path(path),
         _attribution(directoryTable.getAttribution()),
         _createdTime(directoryTable.getCreateTime()),
         _createdDate(directoryTable.getCreatedDate()),
@@ -14,5 +17,17 @@ namespace SD{
         _fileSize(directoryTable.getFileSize())
     {
 
+    }
+
+    std::string fsNode::getFileName(){
+        return _fileName;
+    }
+
+    uint32_t fsNode::getStartClusterIndex(){
+        return _startClusterIndex;
+    }
+
+    uint32_t fsNode::getFileSize(){
+        return _fileSize;
     }
 }

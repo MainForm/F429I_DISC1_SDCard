@@ -7,11 +7,11 @@ namespace SD{
         memcpy(this->data.rawData,data,TABLE_SIZE);
     }
 
-    uint32_t DirectoryTable::getClusterIndex(){
+    uint32_t DirectoryTable::getClusterIndex() const{
         return data.member.startClusterHigh << 16 | data.member.startClusterLow;
     }
 
-    std::string DirectoryTable::getFileName(){
+    std::string DirectoryTable::getFileName() const{
         char tempName[FILE_NAME_SIZE + 1] = "";
         size_t nameIdx = 0;
 
@@ -56,15 +56,34 @@ namespace SD{
         return std::string(tempName);
     }
 
-    File::Attribute DirectoryTable::getAttribution(){
+    File::Attribute DirectoryTable::getAttribution() const{
         return data.member.attribute;
     }
 
-    bool DirectoryTable::isFileNameLower(){
+    uint16_t DirectoryTable::getCreateTime() const{
+        return data.member.createdTime;
+    }
+    uint16_t DirectoryTable::getCreatedDate() const{
+        return data.member.createdDate;
+    }
+    uint16_t DirectoryTable::getLastAccessedTime() const{
+        return data.member.lastAccessedTime;
+    }
+    uint16_t DirectoryTable::getLastWrittenTime() const{
+        return data.member.lastWrittenTime;
+    }
+    uint16_t DirectoryTable::getLastWrittenDate() const{
+        return data.member.lastWrittenDate;
+    }
+    uint16_t DirectoryTable::getFileSize() const{
+        return data.member.fileSize;
+    }
+
+    bool DirectoryTable::isFileNameLower() const{
         return data.member.reserved[0] & 0x08;
     }
     
-    bool DirectoryTable::isFileExtensionLower(){
+    bool DirectoryTable::isFileExtensionLower() const{
         return data.member.reserved[0] & 0x10;
     }
 }

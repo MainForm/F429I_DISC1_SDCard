@@ -5,25 +5,37 @@
 
 #include <stdint.h>
 #include <string>
-#include "DirectoryTable.hpp"
 #include "FileCommon.hpp"
+#include "DirectoryTable.hpp"
+
 
 namespace SD{
+    class Fat32;
+
     class fsNode{
     private:
+        Fat32& _volume;
+
         std::string     _fileName;    
-        std::string     _path = "/";
+        const std::string     _path = "/";
+
+        uint32_t        _index;
 
         File::Attribute _attribution;
         uint16_t        _createdTime;
         uint16_t        _createdDate;
         uint16_t        _lastAccessedTime;
-        uint16_t        _startClusterIndex;
+        uint32_t        _startClusterIndex;
         uint16_t        _lastWrittenTime;
         uint16_t        _lastWrittenDate;
         uint32_t        _fileSize;
     public:
-        fsNode(std::string fileName, DirectoryTable directoryTable);
+        fsNode(Fat32& volume,std::string path, std::string fileName,const DirectoryTable& directoryTable);
+
+        std::string getFileName();
+        uint32_t getStartClusterIndex();
+        uint32_t getFileSize();
+        
     };
 }
 

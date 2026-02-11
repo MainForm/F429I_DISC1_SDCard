@@ -5,12 +5,14 @@
 
 #include <stdint.h>
 #include "SDCard.hpp"
+#include "fsNode.hpp"
 
 #include <string>
 
 #pragma pack(push, 1)
 
 namespace SD{
+
     class Fat32{
     private:
         static const uint32_t HEADER_SIZE = 512;
@@ -76,11 +78,14 @@ namespace SD{
 
         std::string getLabel();
 
+        uint32_t getFat32RegionSectorIndex();
+        uint32_t getNextClusterIndex(uint32_t clusterIndex);
+        
         uint32_t getDataRegionSectorIndex();
         uint32_t getRootDirectorySectorIndex();
         uint32_t getClusterSectorIndex(uint32_t clusterIndex);
 
-        std::vector<std::string> getFileNames();
+        std::vector<fsNode> getFiles(std::string path = "/");
     };
 }
 

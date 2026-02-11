@@ -1,6 +1,7 @@
 #include "FAT32.hpp"
 #include "DirectoryTable.hpp"
 #include "LongFileName.hpp"
+#include <cstdint>
 #include <string.h>
 #include <stack>
 #include <string>
@@ -28,6 +29,21 @@ namespace SD{
         return this->data.member.volumeLabel;
     }
 
+    uint32_t Fat32::getFat32RegionSectorIndex(){
+        return _startSectorIndex + data.member.reservedSectorCount;
+    }
+
+    uint32_t Fat32::getNextClusterIndex(uint32_t clusterIndex){
+        // we know that bytes per sector must be 512
+        uint32_t sectorIndex = getFat32RegionSectorIndex() + (clusterIndex >> 7);
+
+        uint32_t clusterStates[0x80];
+
+        _memory->getBlockData(reinterpret_cast<uint8_t*>(clusterStates), sectorIndex);
+        
+        return (uint32_t)clusterStates[clusterIndex & 0x7F];
+    }
+
     uint32_t Fat32::getDataRegionSectorIndex(){
         return _startSectorIndex + data.member.reservedSectorCount + (data.member.numberOfFATs * data.member.fatSize32);
     }
@@ -44,8 +60,8 @@ namespace SD{
         return getDataRegionSectorIndex() + ((clusterIndex - 2) * data.member.sectorsPerCluster);
     }
 
-    std::vector<std::string> Fat32::getFileNames(){
-        std::vector<std::string> fileNames;
+    std::vector<fsNode> Fat32::getFiles(std::string path){
+        std::vector<fsNode> files;
         std::stack<std::string> prevLFN_Names;
 
         uint8_t sectorBuffer[512];
@@ -110,11 +126,11 @@ namespace SD{
                     curFileName = dt.getFileName();
                 }
 
-                fileNames.push_back(curFileName);
+                files.push_back(fsNode(*this,path, curFileName,dt));
                 prevLFN_Names = std::stack<std::string>();
             }
         }
 
-        return fileNames;
+        return files;
     }
 }

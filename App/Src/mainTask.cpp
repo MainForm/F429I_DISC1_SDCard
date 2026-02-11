@@ -54,10 +54,14 @@ void StartDefaultTask(void const * argument){
         while(true);
     }
 
-    auto fileNames = fat32.getFileNames();
+    auto fileNames = fat32.getFiles();
 
     for(size_t i = 0; i <fileNames.size();i++){
-        uprintf(&huart1, "%d) %s\r\n",i ,fileNames[i].c_str());
+        uprintf(&huart1, "- %s\r\n",fileNames[i].getFileName().c_str());
+
+        uprintf(&huart1, "\tFileSize : %d\r\n",fileNames[i].getFileSize());
+        uprintf(&huart1, "\tStartClusterIndex : %d\r\n",fileNames[i].getStartClusterIndex());
+        uprintf(&huart1, "\tNextClusterIndex : %d\r\n",fat32.getNextClusterIndex(fileNames[i].getStartClusterIndex()));
     }
     
     for(;;){

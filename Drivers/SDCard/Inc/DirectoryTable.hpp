@@ -38,19 +38,19 @@ namespace SD{
     public:
         DirectoryTable(uint8_t* data);
 
-        uint32_t getClusterIndex();
-        std::string getFileName();
-        File::Attribute getAttribution();
+        uint32_t getClusterIndex() const;
+        std::string getFileName() const;
+        File::Attribute getAttribution() const;
         
-        uint16_t getCreateTime();
-        uint16_t getCreatedDate();
-        uint16_t getLastAccessedTime();
-        uint16_t getLastWrittenTime();
-        uint16_t getLastWrittenDate();
-        uint16_t getFileSize();
+        uint16_t getCreateTime() const;
+        uint16_t getCreatedDate() const;
+        uint16_t getLastAccessedTime() const; 
+        uint16_t getLastWrittenTime() const;
+        uint16_t getLastWrittenDate() const;
+        uint16_t getFileSize() const;
         
-        bool isFileNameLower();
-        bool isFileExtensionLower();
+        bool isFileNameLower() const;
+        bool isFileExtensionLower() const;
     };
 }
 
