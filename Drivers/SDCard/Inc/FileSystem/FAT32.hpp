@@ -1,3 +1,4 @@
+#include <cstdint>
 #ifdef __cplusplus
 
 #ifndef __STM32_FAT32_H__
@@ -5,15 +6,24 @@
 
 #include <stdint.h>
 #include "SDCard.hpp"
-#include "fsNode.hpp"
+#include "FileSystem/FAT32/fsNode.hpp"
+#include "FileSystem/FAT32/LongFileName.hpp"
+#include "FileSystem/FAT32/File.hpp"
 
 #include <string>
 
 #pragma pack(push, 1)
 
-namespace SD{
+namespace FileSystem{
+    using namespace SD;
+    
+    class FAT32{
+    public:
+        using DirectoryTable    = FAT32_Elements::DirectoryTable;
+        using fsNode            = FAT32_Elements::fsNode;
+        using LongFileName      = FAT32_Elements::LongFileName;
+        using File              = FAT32_Elements::File;
 
-    class Fat32{
     private:
         static const uint32_t HEADER_SIZE = 512;
 
@@ -69,8 +79,8 @@ namespace SD{
             } member;
         } data; 
     public:
-        Fat32(SDCard* memory,uint32_t startSectorIndex,uint32_t sectorSize);
-        Fat32() = default;
+        FAT32(SDCard* memory,uint32_t startSectorIndex,uint32_t sectorSize);
+        FAT32() = default;
         
         void attachMemory(SDCard* memory,uint32_t startSectorIndex,uint32_t sectorSize);
 
@@ -79,13 +89,15 @@ namespace SD{
         std::string getLabel();
 
         uint32_t getFat32RegionSectorIndex();
-        uint32_t getNextClusterIndex(uint32_t clusterIndex);
+        uint32_t getNextClusterAddress(uint32_t clusterAddress);
         
         uint32_t getDataRegionSectorIndex();
-        uint32_t getRootDirectorySectorIndex();
-        uint32_t getClusterSectorIndex(uint32_t clusterIndex);
+        uint32_t getRootDirectorySectorAddress();
+        uint32_t getClusterSectorAddress(uint32_t clusterAddress);
 
-        std::vector<fsNode> getFiles(std::string path = "/");
+        bool getSectorData(uint32_t SectorIndex,uint8_t* data);
+
+        std::vector<FAT32::fsNode> getFiles(std::string path = "/");
     };
 }
 

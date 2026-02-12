@@ -4,18 +4,19 @@
 #define __STM32_SDCARD_H__
 
 #include "main.h"
-#include "MBR.hpp"
+#include "PartitionScheme/MBR.hpp"
 
 #include <array>
 #include <vector>
 
 namespace SD {
-    class Fat32;
+    using namespace PartitionScheme;
 
     class SDCard{
     public:
         static const uint32_t BLOCK_SIZE_MAX = 512;
     private:
+
         enum Command : uint8_t{
             CMD0    = 0,
             CMD1    = 1,
@@ -121,7 +122,7 @@ namespace SD {
 
         bool getBlockData(uint8_t* destination, uint32_t address);
     public:
-        std::vector<PartitionEntry> getPartitionInfo();
+        std::vector<MBR::PartitionEntry> getPartitionInfo();
     };
 }
 

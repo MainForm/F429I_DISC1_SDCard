@@ -1,33 +1,33 @@
-#include "fsNode.hpp"
+#include "FileSystem/FAT32/fsNode.hpp"
+#include "FileSystem/FAT32.hpp"
 
-#include "FAT32.hpp"
+namespace FileSystem{
+    namespace FAT32_Elements{
+        fsNode::fsNode(FAT32& volume, std::string path, std::string fileName,const FAT32_Elements::DirectoryTable& directoryTable)
+            :_volume(volume),
+            _fileName(fileName), 
+            _path(path),
+            _direcotryTable(directoryTable)
+        {
 
-namespace SD{
-    fsNode::fsNode(Fat32& volume, std::string path, std::string fileName,const DirectoryTable& directoryTable)
-        :_volume(volume),
-        _fileName(fileName), 
-        _path(path),
-        _attribution(directoryTable.getAttribution()),
-        _createdTime(directoryTable.getCreateTime()),
-        _createdDate(directoryTable.getCreatedDate()),
-        _lastAccessedTime(directoryTable.getLastAccessedTime()),
-        _startClusterIndex(directoryTable.getClusterIndex()),
-        _lastWrittenTime(directoryTable.getLastWrittenTime()),
-        _lastWrittenDate(directoryTable.getLastWrittenDate()),
-        _fileSize(directoryTable.getFileSize())
-    {
+        }
 
-    }
+        fsNode::fsNode(const fsNode& other)
+            : fsNode(other._volume,other._path, other._fileName,other._direcotryTable)
+        {
 
-    std::string fsNode::getFileName(){
-        return _fileName;
-    }
+        }
 
-    uint32_t fsNode::getStartClusterIndex(){
-        return _startClusterIndex;
-    }
+        std::string fsNode::getFileName(){
+            return _fileName;
+        }
 
-    uint32_t fsNode::getFileSize(){
-        return _fileSize;
+        uint32_t fsNode::getStartClusterAddress(){
+            return _direcotryTable.getStartClusterAddress();
+        }
+
+        uint32_t fsNode::getFileSize(){
+            return _direcotryTable.getFileSize();
+        }
     }
 }

@@ -54,6 +54,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/SDCard.cpp
     ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/MBR.cpp
     ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/FAT32.cpp
+    ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/File.cpp
     ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/DirectoryTable.cpp
     ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/LongFileName.cpp
     ${PROJECT_SOURCE_DIR}/Drivers/SDCard/Src/fsNode.cpp

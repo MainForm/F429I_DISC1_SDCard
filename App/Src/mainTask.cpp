@@ -2,7 +2,7 @@
 #include "main.h"
 
 #include "SDCard.hpp"
-#include "FAT32.hpp"
+#include "FileSystem/FAT32.hpp"
 
 // include header for peripherals
 #include "spi.h"
@@ -16,6 +16,10 @@
 #include <cstdint>
 #include <stdio.h>
 #include <string.h>
+
+using namespace PartitionScheme;
+using namespace PartitionScheme::MBR;
+using namespace FileSystem;
 
 SD::SDCard sdCard(&hspi3,SPI3_CS_GPIO_Port,SPI3_CS_Pin);
 
@@ -34,12 +38,12 @@ void StartDefaultTask(void const * argument){
     // get all partiion info in sd card
     auto partitionInfo = sdCard.getPartitionInfo();
     
-    SD::Fat32 fat32;
+    FileSystem::FAT32 fat32;
 
     for(auto& part : partitionInfo){
         switch(part.getPartitionType()){
-        case SD::PartitionEntry::PartitionTypeID::FAT32_CHS:
-        case SD::PartitionEntry::PartitionTypeID::FAT32_LBA:
+        case PartitionType::FAT32_CHS:
+        case PartitionType::FAT32_LBA:
             fat32.attachMemory(&sdCard, part.getStartSectorIndex(), part.getSectorSize());
             break;
         }
@@ -54,15 +58,7 @@ void StartDefaultTask(void const * argument){
         while(true);
     }
 
-    auto fileNames = fat32.getFiles();
-
-    for(size_t i = 0; i <fileNames.size();i++){
-        uprintf(&huart1, "- %s\r\n",fileNames[i].getFileName().c_str());
-
-        uprintf(&huart1, "\tFileSize : %d\r\n",fileNames[i].getFileSize());
-        uprintf(&huart1, "\tStartClusterIndex : %d\r\n",fileNames[i].getStartClusterIndex());
-        uprintf(&huart1, "\tNextClusterIndex : %d\r\n",fat32.getNextClusterIndex(fileNames[i].getStartClusterIndex()));
-    }
+    auto files = fat32.getFiles();
     
     for(;;){
         osDelay(1000);

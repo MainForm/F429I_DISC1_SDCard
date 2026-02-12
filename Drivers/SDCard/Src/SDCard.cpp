@@ -5,6 +5,7 @@
 
 namespace SD{
     // Private Method
+    using namespace PartitionScheme;
 
     inline 
     void SDCard::setCSPin(GPIO_PinState state){
@@ -268,18 +269,18 @@ namespace SD{
     }
 
 
-    std::vector<PartitionEntry> SDCard::getPartitionInfo(){
-        std::vector<PartitionEntry> paritionsInfo;
+    std::vector<MBR::PartitionEntry> SDCard::getPartitionInfo(){
+        std::vector<MBR::PartitionEntry> paritionsInfo;
 
         uint8_t LBA0[BLOCK_SIZE_MAX];
 
         getBlockData(LBA0, 0);
 
-        for(size_t address = PartitionEntry::START_ADDRESS; 
-            address < PartitionEntry::START_ADDRESS + (PartitionEntry::BYTE_SIZE * PartitionEntry::PARTITION_COUNT_MAX);
-            address += PartitionEntry::BYTE_SIZE)
+        for(size_t address = MBR::PartitionEntry::START_ADDRESS; 
+            address < MBR::PartitionEntry::START_ADDRESS + (MBR::PartitionEntry::BYTE_SIZE * MBR::PartitionEntry::PARTITION_COUNT_MAX);
+            address += MBR::PartitionEntry::BYTE_SIZE)
         {
-            PartitionEntry curPartition((uint8_t*)(LBA0 + address));
+            MBR::PartitionEntry curPartition((uint8_t*)(LBA0 + address));
 
             if(curPartition.isValid() == true){
                 paritionsInfo.push_back(curPartition);
@@ -288,6 +289,4 @@ namespace SD{
 
         return paritionsInfo;
     }
-
-
 }

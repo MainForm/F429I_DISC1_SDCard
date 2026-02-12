@@ -1,27 +1,29 @@
-#include "MBR.hpp"
+#include "PartitionScheme/MBR.hpp"
 
 #include "string.h"
 
-namespace SD{
-    PartitionEntry::PartitionEntry(const uint8_t* address){
-        memcpy(rawData,address,BYTE_SIZE);
-    }
+namespace PartitionScheme{
+    namespace MBR {
+        PartitionEntry::PartitionEntry(const uint8_t* address){
+            memcpy(rawData,address,BYTE_SIZE);
+        }
 
-    PartitionEntry::PartitionTypeID PartitionEntry::getPartitionType(){
-        return member.PartitionType;
-    }
-    uint32_t PartitionEntry::getStartSectorIndex(){
-        return member.StartSectorIndex;
-    }
+        PartitionType PartitionEntry::getPartitionType(){
+            return member.partitionType;
+        }
+        uint32_t PartitionEntry::getStartSectorIndex(){
+            return member.startSectorIndex;
+        }
 
-    uint32_t PartitionEntry::getSectorSize(){
-        return member.SectorSize;
-    }
-    uint32_t PartitionEntry::getPartitionStorage(){
-        return member.SectorSize * SECTOR_BYTE_SIZE;
-    }
+        uint32_t PartitionEntry::getSectorSize(){
+            return member.sectorSize;
+        }
+        uint32_t PartitionEntry::getPartitionStorage(){
+            return member.sectorSize * SECTOR_BYTE_SIZE;
+        }
 
-    bool PartitionEntry::isValid(){
-        return (member.status != 0x00 ? true : false);
+        bool PartitionEntry::isValid(){
+            return (member.status != 0x00 ? true : false);
+        }
     }
 }
